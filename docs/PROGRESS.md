@@ -6,6 +6,12 @@ This file + `git log` is the project journal (Confluence without the ceremony).
 
 ---
 
+## 2026-12-10 — recording splice
+
+`python3 -m music_migration.audio.splice` cuts a wet echo window from a take and drops in a beat-matched dry phrase from the same file. Tempo and window are arguments. Needs `ffmpeg` and `numpy`. Writes the AIFF you name; it does not touch the library.
+
+---
+
 ## 2026-08-30 — stems_audio review playlist
 
 Added top-level Traktor playlist **stems_audio**: 4,968 live collection entries under `~/Music/stems_audio` (1,212 STEM + 3,756 TRACK, including vocals/instrumental). Command: `python3 -m music_migration.traktor.add_stems_audio_playlist --execute`. Backup `collection.nml.stems_audio.bak`. Open Playlists → **stems_audio** (first in the list). DJCU2 that crate when David wants it in Rekordbox.

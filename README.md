@@ -18,6 +18,7 @@ music_migration/          Python package (run as python3 -m …)
   rekordbox/              XML merge/heal + Collection master.db
   apple_music/            Media.localized hoist + Music.app symlink
   stems/                  stems_audio organize + staging cleanup
+  audio/                  recording splice (echo window → dry phrase)
 config/                   JSON catalogs + move manifests (gitignored)
 archive/                  one-shot helpers from the first migration day
 docs/                     MASTER_CONTEXT + PROGRESS
@@ -65,11 +66,15 @@ python3 -m music_migration.apple_music.fix_apple_music_library_paths --dry-run
 
 # stems_audio
 python3 -m music_migration.stems.organize_stems --dry-run
+
+# Recording splice (ffmpeg + numpy; writes the output file you name)
+python3 -m music_migration.audio.splice take.aiff take-spliced.aiff \
+    --bpm 126 --wet-start 4:12 --wet-end 4:28
 ```
 
-Destructive scripts default to dry-run; pass `--execute` to write.
+Library movers default to dry-run; pass `--execute` to write. `audio.splice` always writes `out`. It cuts a wet echo window on the beat grid and drops in an earlier phrase whose per-beat loudness matches. `--search-start` is how far back that phrase may come from. `--title` is optional AIFF metadata. No track name or folder is assumed.
 
-Requires: Python 3.9+, `mutagen`, `tinytag`. Collection relocate also needs `pyrekordbox`.
+Requires: Python 3.9+, `mutagen`, `tinytag`. Collection relocate also needs `pyrekordbox`. Splice also needs `ffmpeg` and `numpy`.
 
 Rekordbox 7: Preferences → View → Layout → enable **rekordbox xml**; Advanced → Database → Imported Library → `~/Music/PioneerDJ/rekordbox.xml`.
 

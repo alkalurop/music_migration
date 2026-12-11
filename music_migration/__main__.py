@@ -14,6 +14,7 @@ COMMANDS = [
     ("music_migration.apple_music.fix_apple_music_library_paths", "Music.app path symlink"),
     ("music_migration.stems.organize_stems", "Organize stems_audio Artist/Album"),
     ("music_migration.stems.cleanup_staging", "Rescue + delete staging trees"),
+    ("music_migration.audio.splice", "Replace a wet echo window with a dry phrase"),
 ]
 
 

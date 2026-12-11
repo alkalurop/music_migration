@@ -6,6 +6,7 @@ traktor      NML remap + playlist PRIMARYKEY repair
 rekordbox    XML merge/heal + Collection master.db relocate
 apple_music  Media.localized hoist + Music.app path compat
 stems        stems_audio organize + staging cleanup
+audio        recording splice (wet echo window → beat-matched dry phrase)
 
 JSON catalogs and move manifests: ``config/`` (gitignored).
 """

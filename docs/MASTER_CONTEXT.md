@@ -59,6 +59,7 @@ Dry-run is the default; `--dry-run` is accepted. Pass `--execute` only to write.
 | `rekordbox.restore_rekordbox_master_db` | Restore Library `master.db` from Terrarum prefs |
 | `apple_music.hoist_apple_music` | Strip extra `Media.localized/Music/` prefix |
 | `apple_music.fix_apple_music_library_paths` | Symlink so Music.app old paths resolve |
+| `audio.splice` | Cut a wet echo window; splice a beat-matched dry phrase (`ffmpeg`, `numpy`) |
 
 ---
 
